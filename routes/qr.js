@@ -4,8 +4,12 @@ const request = require('request');
 
 router.get('/', function(req, res, next) {
     const options = {
-        url: 'https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=Example',
-        encoding: null 
+        url: 'https://api.qrserver.com/v1/create-qr-code/',
+        qs: {
+            size: '150x150',
+            data: text
+        },
+        encoding: null
     };
 
     request(options, function (error, response, body) {
